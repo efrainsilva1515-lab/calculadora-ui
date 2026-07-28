@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="calculator">
+    <header class="calculator__header">
+      <h1 class="calculator__title">Calculadora</h1>
+      <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro y oscuro" aria-pressed="false">
+        <span class="theme-toggle__icon" id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
+    </header>
+
+    <section class="display" aria-live="polite" aria-atomic="true" role="status">
+      <div class="display__history" id="displayHistory"></div>
+      <div class="display__value" id="displayValue" aria-label="Resultado">0</div>
+    </section>
+
+    <section class="keyboard" role="grid" aria-label="Teclado de calculadora">
+      <div class="keyboard__row" role="row">
+        <button class="btn btn--function" data-action="clear" role="gridcell" aria-label="Borrar todo">AC</button>
+        <button class="btn btn--function" data-action="sign" role="gridcell" aria-label="Cambiar signo">+/-</button>
+        <button class="btn btn--function" data-action="percent" role="gridcell" aria-label="Porcentaje">%</button>
+        <button class="btn btn--operator" data-action="operator" data-value="÷" role="gridcell" aria-label="Dividir">÷</button>
+      </div>
+      <div class="keyboard__row" role="row">
+        <button class="btn btn--number" data-action="append" data-value="7" role="gridcell" aria-label="Siete">7</button>
+        <button class="btn btn--number" data-action="append" data-value="8" role="gridcell" aria-label="Ocho">8</button>
+        <button class="btn btn--number" data-action="append" data-value="9" role="gridcell" aria-label="Nueve">9</button>
+        <button class="btn btn--operator" data-action="operator" data-value="×" role="gridcell" aria-label="Multiplicar">×</button>
+      </div>
+      <div class="keyboard__row" role="row">
+        <button class="btn btn--number" data-action="append" data-value="4" role="gridcell" aria-label="Cuatro">4</button>
+        <button class="btn btn--number" data-action="append" data-value="5" role="gridcell" aria-label="Cinco">5</button>
+        <button class="btn btn--number" data-action="append" data-value="6" role="gridcell" aria-label="Seis">6</button>
+        <button class="btn btn--operator" data-action="operator" data-value="-" role="gridcell" aria-label="Restar">−</button>
+      </div>
+      <div class="keyboard__row" role="row">
+        <button class="btn btn--number" data-action="append" data-value="1" role="gridcell" aria-label="Uno">1</button>
+        <button class="btn btn--number" data-action="append" data-value="2" role="gridcell" aria-label="Dos">2</button>
+        <button class="btn btn--number" data-action="append" data-value="3" role="gridcell" aria-label="Tres">3</button>
+        <button class="btn btn--operator" data-action="operator" data-value="+" role="gridcell" aria-label="Sumar">+</button>
+      </div>
+      <div class="keyboard__row" role="row">
+        <button class="btn btn--number btn--zero" data-action="append" data-value="0" role="gridcell" aria-label="Cero">0</button>
+        <button class="btn btn--number" data-action="append" data-value="." role="gridcell" aria-label="Punto decimal">.</button>
+        <button class="btn btn--equals" data-action="equals" role="gridcell" aria-label="Igual">=</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
