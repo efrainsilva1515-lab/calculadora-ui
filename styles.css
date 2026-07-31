@@ -9,15 +9,15 @@
   --btn-number-text: #1a1a2e;
   --btn-operator-bg: #7c4dff;
   --btn-operator-text: #ffffff;
-  --btn-equals-bg: #ff6d00;
+  --btn-equals-bg: #22c55e;
   --btn-equals-text: #ffffff;
   --btn-function-bg: #e0e0e0;
   --btn-function-text: #1a1a2e;
-  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.08);
   --shadow-btn: 0 2px 6px rgba(0, 0, 0, 0.08);
   --shadow-btn-active: 0 1px 2px rgba(0, 0, 0, 0.15);
   --border-radius-card: 20px;
-  --border-radius-btn: 14px;
+  --border-radius-btn: 24px;
   --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   --transition-speed: 0.2s;
 }
@@ -33,11 +33,11 @@
   --btn-number-text: #e6edf3;
   --btn-operator-bg: #8b5cf6;
   --btn-operator-text: #ffffff;
-  --btn-equals-bg: #f97316;
+  --btn-equals-bg: #22c55e;
   --btn-equals-text: #ffffff;
   --btn-function-bg: #30363d;
   --btn-function-text: #e6edf3;
-  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.35);
   --shadow-btn: 0 2px 6px rgba(0, 0, 0, 0.3);
   --shadow-btn-active: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
@@ -189,18 +189,26 @@ body {
 
 .btn--number:hover {
   filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .btn--operator:hover {
   filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
 .btn--equals:hover {
   filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
 }
 
 .btn--function:hover {
   filter: brightness(1.05);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .btn:active {
@@ -238,7 +246,7 @@ body {
 }
 
 .btn--equals:hover {
-  background-color: #e65100;
+  background-color: #1b5e20;
 }
 
 .btn--function {
@@ -266,7 +274,7 @@ body {
     --btn-number-text: #e6edf3;
     --btn-operator-bg: #8b5cf6;
     --btn-operator-text: #ffffff;
-    --btn-equals-bg: #f97316;
+    --btn-equals-bg: #22c55e;
     --btn-equals-text: #ffffff;
     --btn-function-bg: #30363d;
     --btn-function-text: #e6edf3;
