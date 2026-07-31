@@ -13,11 +13,14 @@
   --btn-equals-text: #ffffff;
   --btn-function-bg: #e0e0e0;
   --btn-function-text: #1a1a2e;
-  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.08);
-  --shadow-btn: 0 2px 6px rgba(0, 0, 0, 0.08);
-  --shadow-btn-active: 0 1px 2px rgba(0, 0, 0, 0.15);
-  --border-radius-card: 20px;
-  --border-radius-btn: 24px;
+  --shadow-card: 0 12px 48px rgba(0, 0, 0, 0.12);
+  --shadow-btn: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-btn-hover: 0 6px 20px rgba(0, 0, 0, 0.12);
+  --shadow-btn-active: 0 1px 3px rgba(0, 0, 0, 0.18);
+  --shadow-equals: 0 4px 16px rgba(5, 150, 105, 0.3);
+  --shadow-equals-hover: 0 8px 28px rgba(5, 150, 105, 0.4);
+  --border-radius-card: 24px;
+  --border-radius-btn: 20px;
   --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   --transition-speed: 0.2s;
 }
@@ -33,13 +36,25 @@
   --btn-number-text: #e6edf3;
   --btn-operator-bg: #8b5cf6;
   --btn-operator-text: #ffffff;
-  --btn-equals-bg: #22c55e;
+  --btn-equals-bg: #059669;
   --btn-equals-text: #ffffff;
   --btn-function-bg: #30363d;
   --btn-function-text: #e6edf3;
-  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.35);
-  --shadow-btn: 0 2px 6px rgba(0, 0, 0, 0.3);
-  --shadow-btn-active: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 12px 48px rgba(0, 0, 0, 0.5);
+  --shadow-btn: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-btn-hover: 0 6px 20px rgba(0, 0, 0, 0.25);
+  --shadow-btn-active: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow-equals: 0 4px 16px rgba(5, 150, 105, 0.25);
+  --shadow-equals-hover: 0 8px 28px rgba(5, 150, 105, 0.35);
+}
+
+[data-theme="dark"] .calculator {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .btn--function:hover {
+  background-color: #484f58;
+  filter: brightness(1.1);
 }
 
 *,
@@ -57,6 +72,7 @@ html {
 body {
   font-family: var(--font-family);
   background-color: var(--bg-body);
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(124, 77, 255, 0.04) 0%, transparent 60%);
   color: var(--text-primary);
   min-height: 100vh;
   display: flex;
@@ -68,9 +84,10 @@ body {
 
 .calculator {
   background-color: var(--bg-card);
+  border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: var(--border-radius-card);
   box-shadow: var(--shadow-card);
-  padding: 24px;
+  padding: 28px;
   width: 340px;
   display: flex;
   flex-direction: column;
@@ -105,12 +122,13 @@ body {
   font-size: 1.1rem;
   box-shadow: var(--shadow-btn);
   transition: background-color var(--transition-speed) ease,
-              transform var(--transition-speed) ease,
-              box-shadow var(--transition-speed) ease;
+              transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .theme-toggle:hover {
   transform: scale(1.05);
+  box-shadow: var(--shadow-btn-hover);
 }
 
 .theme-toggle:active {
@@ -120,16 +138,16 @@ body {
 
 .display {
   background-color: var(--bg-display);
-  border-radius: 12px;
-  padding: 16px 20px;
-  min-height: 100px;
+  border-radius: 14px;
+  padding: 20px 24px;
+  min-height: 110px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: flex-end;
-  gap: 4px;
+  gap: 6px;
   overflow: hidden;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.04);
   transition: background-color var(--transition-speed) ease;
 }
 
@@ -160,13 +178,13 @@ body {
 .keyboard {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
 .keyboard__row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 14px;
 }
 
 .btn {
@@ -175,55 +193,53 @@ body {
   padding: 18px 0;
   font-size: 1.25rem;
   font-family: var(--font-family);
+  font-weight: 600;
   cursor: pointer;
   background-color: var(--btn-number-bg);
   color: var(--btn-number-text);
   box-shadow: var(--shadow-btn);
-  transition: background-color var(--transition-speed) ease,
-              transform var(--transition-speed) ease,
-              box-shadow var(--transition-speed) ease;
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   user-select: none;
   -webkit-user-select: none;
+  position: relative;
+  overflow: hidden;
   min-height: 44px;
 }
 
-.btn--number:hover {
-  filter: brightness(1.08);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
 }
 
-.btn--operator:hover {
-  filter: brightness(1.1);
+.btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-}
-
-.btn--equals:hover {
-  filter: brightness(1.1);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
-}
-
-.btn--function:hover {
-  filter: brightness(1.05);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-btn-hover);
 }
 
 .btn:active {
-  transform: scale(0.95);
+  transform: scale(0.96);
   box-shadow: var(--shadow-btn-active);
+  transition-duration: 0.08s;
 }
 
 .btn--zero {
   grid-column: span 2;
 }
 
-.btn:focus-visible,
-.btn:focus {
+.btn:focus-visible {
   outline: 2px solid var(--btn-operator-bg);
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+.btn:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .btn--number {
@@ -237,16 +253,26 @@ body {
 }
 
 .btn--operator:hover {
-  background-color: #9570ff;
+  background-color: #7c3aed;
+  filter: brightness(1.1);
+}
+
+[data-theme="dark"] .btn--operator:hover {
+  background-color: #7c3aed;
+  filter: brightness(1.15);
 }
 
 .btn--equals {
-  background-color: var(--btn-equals-bg);
+  background-color: #059669;
   color: var(--btn-equals-text);
+  box-shadow: var(--shadow-equals);
+  background-image: linear-gradient(135deg, #10b981 0%, #059669 100%);
 }
 
 .btn--equals:hover {
-  background-color: #1b5e20;
+  background-image: linear-gradient(135deg, #10b981 0%, #047857 100%);
+  box-shadow: var(--shadow-equals-hover);
+  filter: brightness(1.08);
 }
 
 .btn--function {
@@ -255,7 +281,8 @@ body {
 }
 
 .btn--function:hover {
-  background-color: #d0d0d0;
+  background-color: #d4d4d4;
+  filter: brightness(0.95);
 }
 
 .btn--zero {
@@ -274,13 +301,29 @@ body {
     --btn-number-text: #e6edf3;
     --btn-operator-bg: #8b5cf6;
     --btn-operator-text: #ffffff;
-    --btn-equals-bg: #22c55e;
+    --btn-equals-bg: #059669;
     --btn-equals-text: #ffffff;
     --btn-function-bg: #30363d;
     --btn-function-text: #e6edf3;
-    --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.4);
-    --shadow-btn: 0 2px 6px rgba(0, 0, 0, 0.3);
-    --shadow-btn-active: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-card: 0 12px 48px rgba(0, 0, 0, 0.5);
+    --shadow-btn: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-btn-hover: 0 6px 20px rgba(0, 0, 0, 0.25);
+    --shadow-btn-active: 0 1px 3px rgba(0, 0, 0, 0.45);
+    --shadow-equals: 0 4px 16px rgba(5, 150, 105, 0.25);
+    --shadow-equals-hover: 0 8px 28px rgba(5, 150, 105, 0.35);
+  }
+
+  :root:not([data-theme]) body {
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(139, 92, 246, 0.04) 0%, transparent 60%);
+  }
+
+  :root:not([data-theme]) .btn--operator:hover {
+    background-color: #a78bfa;
+  }
+
+  :root:not([data-theme]) .btn--function:hover {
+    background-color: #484f58;
+    filter: brightness(1.1);
   }
 }
 
