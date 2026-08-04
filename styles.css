@@ -19,7 +19,7 @@
   --shadow-btn-active: 0 1px 3px rgba(0, 0, 0, 0.18);
   --shadow-equals: 0 4px 16px rgba(5, 150, 105, 0.3);
   --shadow-equals-hover: 0 8px 28px rgba(5, 150, 105, 0.4);
-  --border-radius-card: 24px;
+  --border-radius-card: 28px;
   --border-radius-btn: 20px;
   --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   --transition-speed: 0.2s;
@@ -193,34 +193,23 @@ body {
   padding: 18px 0;
   font-size: 1.25rem;
   font-family: var(--font-family);
-  font-weight: 600;
   cursor: pointer;
   background-color: var(--btn-number-bg);
   color: var(--btn-number-text);
   box-shadow: var(--shadow-btn);
   transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   user-select: none;
   -webkit-user-select: none;
-  position: relative;
-  overflow: hidden;
   min-height: 44px;
-}
-
-.btn::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: 0;
-  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
 }
 
 .btn:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-btn-hover);
+  will-change: transform;
 }
 
 .btn:active {
@@ -250,6 +239,7 @@ body {
 .btn--operator {
   background-color: var(--btn-operator-bg);
   color: var(--btn-operator-text);
+  font-weight: 600;
 }
 
 .btn--operator:hover {
@@ -258,7 +248,7 @@ body {
 }
 
 [data-theme="dark"] .btn--operator:hover {
-  background-color: #7c3aed;
+  background-color: #a78bfa;
   filter: brightness(1.15);
 }
 
@@ -267,6 +257,7 @@ body {
   color: var(--btn-equals-text);
   box-shadow: var(--shadow-equals);
   background-image: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  font-weight: 600;
 }
 
 .btn--equals:hover {
@@ -278,6 +269,7 @@ body {
 .btn--function {
   background-color: var(--btn-function-bg);
   color: var(--btn-function-text);
+  font-weight: 600;
 }
 
 .btn--function:hover {
@@ -315,6 +307,10 @@ body {
 
   :root:not([data-theme]) body {
     background-image: radial-gradient(ellipse at 50% 0%, rgba(139, 92, 246, 0.04) 0%, transparent 60%);
+  }
+
+  :root:not([data-theme]) .calculator {
+    border-color: rgba(255, 255, 255, 0.06);
   }
 
   :root:not([data-theme]) .btn--operator:hover {
